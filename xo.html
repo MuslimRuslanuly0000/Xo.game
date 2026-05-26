@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X O</title>
+<style>
+body {background:#222; color:white; text-align:center; font-family:Arial;}
+.grid {display:grid; grid-template-columns:repeat(3,80px); gap:5px; justify-content:center; margin-top:30px;}
+.box {width:80px; height:80px; background:#444; font-size:50px; display:flex; align-items:center; justify-content:center;}
+</style>
+</head>
+<body>
+<h2 id="txt">X кезегі</h2>
+<div class="grid" id="g"></div>
+<button onclick="location.reload()" style="margin-top:20px; padding:10px 20px;">Қайта бастау</button>
+<script>
+let b=['','',''], t='X', g=document.getElementById('g'), txt=document.getElementById('txt');
+for(let i=0;i<9;i++){
+  let d=document.createElement('div');
+  d.className='box';
+  d.onclick=()=>{if(d.innerText==''&&!txt.innerText.includes('жеңді')){d.innerText=t;b[i]=t;check();t=t=='X'?'O':'X';if(!txt.innerText.includes('жеңді'))txt.innerText=t+' кезегі';}};
+  g.appendChild(d);
+}
+function check(){
+  let w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  for(let x of w){if(b[x[0]]&&b[x[0]]==b[x[1]]&&b[x[1]]==b[x[2]]){txt.innerText=b[x[0]]+' жеңді!';}}
+}
+</script>
+</body>
+</html>
